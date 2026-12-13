@@ -1,0 +1,31 @@
+# Pakiet triboot (fork systemd-boot dla Fern Linux).
+#
+# Źródłem NIE jest tarball z sieci: pakiet zawiera gotową binarkę
+# tribootx64.efi zbudowaną lokalnie z forka ace2821/triboot
+# (gałąź `triboot`, skrypt build-triboot.sh w korzeniu tego forka —
+# patrz README-triboot.md tamże). Aby przebudować: zbuduj .efi tym
+# skryptem, połóż plik obok tego PKGBUILD-a, zaktualizuj sha256sums
+# i wywołaj makepkg. Suma jest wypisana explicite (nie SKIP), żeby
+# przypadkowa podmiana binarki była widoczna w diffie.
+#
+# Instalacja na ESP (ręcznie, pakiet instaluje tylko plik):
+#   /usr/share/triboot/tribootx64.efi -> ESP:/EFI/fern/tribootx64.efi
+#   + EFI/fern/loader/loader.conf i EFI/fern/entries/*.conf
+#     z `options ... init=/usr/bin/trinit` (szczegóły: README-triboot.md
+#     w forku ace2821/triboot).
+
+pkgname=triboot
+pkgver=263rc3
+pkgrel=1
+pkgdesc="Fern Linux UEFI bootloader (triboot, fork of systemd-boot; booted with init=/usr/bin/trinit)"
+arch=('x86_64')
+url="https://github.com/ace2821/triboot"
+license=('LGPL-2.1-or-later')
+depends=()
+source=("tribootx64.efi")
+sha256sums=('ec5746d09eb764825232af98ec627835ac72f5393bbc7a2b3a4b786fdbb122fb')
+noextract=("tribootx64.efi")
+
+package() {
+    install -Dm755 "$srcdir/tribootx64.efi" "$pkgdir/usr/share/triboot/tribootx64.efi"
+}
