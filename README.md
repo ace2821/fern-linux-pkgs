@@ -1,8 +1,7 @@
 # Fern Linux — repozytorium pakietów (pacman)
 
-Repozytorium pacmanowe dystrybucji Fern Linux. Obecnie zawiera pakiety **`trinit`** (własny init: PID 1 + menedżer usług)
-oraz **`triboot`** (UEFI bootloader, fork systemd-boot; patrz
-`README-triboot.md`).
+Repozytorium pacmanowe dystrybucji Fern Linux. Obecnie zawiera tylko
+pakiet **`trinit`** (własny init: PID 1 + menedżer usług).
 
 ## Użycie
 
@@ -14,7 +13,7 @@ SigLevel = Optional TrustAll
 Server = https://ace2821.github.io/fern-linux-pkgs
 ```
 
-i zainstaluj np.: `sudo pacman -Sy trinit triboot`
+i zainstaluj: `sudo pacman -Sy trinit`
 
 Uwaga: `TrustAll` jest tymczasowe (v0.1). Podpisywanie pakietów
 kluczem GPG repo jest planowane; do tego czasu repo jest niepodpisane.
