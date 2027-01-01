@@ -1,25 +1,25 @@
-# Fern Linux — repozytorium pakietów (pacman)
+# Pakiety Fern Linux
 
-Repozytorium pacmanowe dystrybucji Fern Linux. Obecnie zawiera tylko
-pakiet **`trinit`** (własny init: PID 1 + menedżer usług).
+Ta gałąź zawiera przepisy i źródła do budowania pakietów. Pliki dla pacmana
+oraz indeksy znajdują się na gałęzi `gh-pages`.
 
-## Użycie
+- `trinit` zawiera PID 1, menedżer usług, trictl i parser.
+- `fe-installer` instaluje system z obrazu live.
+- `fern-setup` zakłada konto podczas pierwszego uruchomienia.
+- `fern-settings` służy do zmiany ustawień pulpitu.
+- `fern-panel` należy do testowej sesji BlinkWC.
+- `fern-snap` zawiera narzędzia do obsługi migawek Btrfs i fpkg.
+- [Triboot](README-triboot.md) jest dostępny na x86_64.
 
-W `/etc/pacman.conf` dopisz przed `[core]` ekrany repo:
+Do przebudowania wybranego pakietu użyj `makepkg -s` w jego katalogu
+na maszynie budującej z Arch Linux. Przykład dla Trinita
 
-```ini
-[fern]
-SigLevel = Optional TrustAll
-Server = https://ace2821.github.io/fern-linux-pkgs
+```sh
+cd trinit
+makepkg -s
 ```
 
-i zainstaluj: `sudo pacman -Sy trinit`
-
-Uwaga: `TrustAll` jest tymczasowe (v0.1). Podpisywanie pakietów
-kluczem GPG repo jest planowane; do tego czasu repo jest niepodpisane.
-
-## Publikowanie nowej wersji trinita
-
-Z checkoutu FernLinux: `./scripts/publish-pkgs.sh` — buduje pakiet
-z `trinit/`, wrzuca źródła na gałąź `main`, a pakiet i bazę repo
-(`fern.db.tar.gz`) na gałąź `gh-pages` (GitHub Pages).
+[Profile ISO](https://github.com/ace2821/fern-linux/tree/master/iso)
+wskazują serwery dla poszczególnych architektur. Pakiety Fern są testowe
+i nie mają jeszcze podpisów. Ustawienie zaufania w profilu dotyczy tylko
+sekcji `[fern]`. Nie wyłączaj sprawdzania podpisów pakietów Arch Linux.
